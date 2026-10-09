@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import TileWord from '../components/TileWord.astro';
+---
+
+<Base title="Page not found">
+  <section class="page lost">
+    <TileWord text="not here" />
+    <p>That page doesn’t exist. It may have moved, or the link has a typo.</p>
+    <p><a href="/">Go to the home page</a></p>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 4rem;
+  }
+</style>
