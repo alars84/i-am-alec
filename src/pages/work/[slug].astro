@@ -71,15 +71,15 @@ const dateLabel = date.toLocaleDateString('en-US', { month: 'long', year: 'numer
   }
 
   .kind {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
     font-weight: 600;
     color: var(--ink);
   }
 
   .kind::before {
     content: '';
+    display: inline-block;
+    margin-inline-end: 0.4rem;
+    vertical-align: 0.05em;
     width: 0.5em;
     height: 0.5em;
     border-radius: 50%;

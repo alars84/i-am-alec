@@ -67,14 +67,11 @@ const year = date.getFullYear();
     color: var(--ink-soft);
   }
 
-  .kind {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
   .kind::before {
     content: '';
+    display: inline-block;
+    margin-inline-end: 0.4rem;
+    vertical-align: 0.05em;
     width: 0.45em;
     height: 0.45em;
     border-radius: 50%;
