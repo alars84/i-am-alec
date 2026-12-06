@@ -33,7 +33,7 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
   </head>
   <body>
     <header class="masthead page">
-      <a href="/" class="home-link" aria-label={`${site.title}, home`}>{site.place}</a>
+      <a href="/" class="home-link" aria-label={`${site.place}, home`}>{site.place}</a>
       <nav aria-label="Main">
         <a href="/#work">Made</a>
         <a href="/#taste">Taste</a>
@@ -96,7 +96,7 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
 
   .signoff {
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: var(--step-1);
     color: var(--red);
   }
 

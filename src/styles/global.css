@@ -1,5 +1,6 @@
 @import '@fontsource/shrikhand/400.css';
 @import '@fontsource/libre-franklin/300.css';
+@import '@fontsource/libre-franklin/300-italic.css';
 @import '@fontsource/libre-franklin/400.css';
 @import '@fontsource/libre-franklin/600.css';
 
@@ -34,6 +35,7 @@
   --step-1: 1.1875rem;
   --step-2: clamp(1.6rem, 3vw, 2rem);
   --step-3: clamp(2.2rem, 5vw, 3rem);
+  --step-4: clamp(3.25rem, 9vw, 6rem); /* the name in the badge only */
 
   --measure: 62ch;
   --gutter: clamp(1.25rem, 4vw, 2rem);

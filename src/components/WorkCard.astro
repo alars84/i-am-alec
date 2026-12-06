@@ -13,14 +13,14 @@ const year = date.getFullYear();
 
 <li class:list={['card', `kind-${kind}`]} data-kind={kind}>
   <a href={`/work/${entry.id}/`} class="row">
-    <span class="title-wrap">
+    <div class="title-wrap">
       <h3 class="title">{title}</h3>
       <span class="meta">
         <span class="kind">{kindLabel}</span> · {year}
         {draft && <span class="draft"> · Draft, hidden on the live site</span>}
       </span>
-    </span>
-    <span class="summary">{summary}</span>
+    </div>
+    <p class="summary">{summary}</p>
   </a>
 </li>
 
@@ -87,6 +87,7 @@ const year = date.getFullYear();
   }
 
   .summary {
+    margin: 0;
     flex: 1 1 22rem;
     max-width: 32rem;
   }

@@ -27,7 +27,7 @@ One accent per view. No gradients, no drop shadows, no tinted card backgrounds.
 - **Libre Franklin** (`--font-body`) for everything else. Body is weight 300; titles 300 to 400; 600 only for small labels.
 - Labels use the `.eyebrow` class: tiny, 600 weight, `letter-spacing: 0.32em`, uppercase, red.
 - Nav and the place line: small, uppercase, `letter-spacing: 0.16em`.
-- Sizes come from the `--step-*` scale. Keep line length near `--measure`.
+- Sizes come from the `--step-*` scale. `--step-4` is for the name in the badge only. Keep line length near `--measure`.
 
 ## Layout and spacing
 
