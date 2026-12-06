@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import TileWord from '../components/TileWord.astro';
+import Badge from '../components/Badge.astro';
+import LakeScene from '../components/LakeScene.astro';
 import WorkCard from '../components/WorkCard.astro';
-import { site, interests, links } from '../data/site';
+import { site, tastes } from '../data/site';
 import { getWork } from '../lib/work';
 
 const work = await getWork();
@@ -13,36 +14,36 @@ const kinds = [
   { id: 'written', label: 'Written' },
 ] as const;
 const count = (id: string) => (id === 'all' ? work.length : work.filter((w) => w.data.kind === id).length);
+const shownKinds = kinds.filter((k) => k.id === 'all' || count(k.id) > 0);
 ---
 
 <Base>
   <section class="hero page">
-    <TileWord text={site.tagline} />
+    <Badge text={site.tagline} line={site.badgeLine} />
     <p class="intro">{site.intro}</p>
-    <ul class="hero-links">
-      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-    </ul>
   </section>
+
+  <LakeScene />
 
   <section id="work" class="work page" aria-labelledby="work-heading">
     <div class="section-head">
-      <h2 id="work-heading">Things I’ve made</h2>
-      <div class="filters" role="group" aria-label="Filter by kind">
-        {
-          kinds
-            .filter((k) => k.id === 'all' || count(k.id) > 0)
-            .map((k) => (
-              <button type="button" data-filter={k.id} class={`filter f-${k.id}`} aria-pressed={k.id === 'all' ? 'true' : 'false'}>
+      <h2 id="work-heading" class="eyebrow">Things I’ve made</h2>
+      {
+        shownKinds.length > 2 && (
+          <div class="filters" role="group" aria-label="Filter by kind">
+            {shownKinds.map((k) => (
+              <button type="button" data-filter={k.id} class="filter" aria-pressed={k.id === 'all' ? 'true' : 'false'}>
                 {k.label} <span class="count">{count(k.id)}</span>
               </button>
-            ))
-        }
-      </div>
+            ))}
+          </div>
+        )
+      }
     </div>
 
     {
       work.length > 0 ? (
-        <ul class="grid" data-grid>
+        <ul class="list" data-grid>
           {work.map((entry) => <WorkCard entry={entry} />)}
         </ul>
       ) : (
@@ -51,139 +52,98 @@ const count = (id: string) => (id === 'all' ? work.length : work.filter((w) => w
     }
   </section>
 
-  <section id="lately" class="lately page" aria-labelledby="lately-heading">
-    <h2 id="lately-heading">Lately I’m into</h2>
-    <dl class="interests">
-      {
-        interests.map((it) => (
-          <div>
-            <dt>{it.name}</dt>
-            <dd>{it.note}</dd>
-          </div>
-        ))
-      }
-    </dl>
+  <section id="taste" class="taste page" aria-labelledby="taste-heading">
+    <h2 id="taste-heading" class="visually-hidden">Taste</h2>
+    {
+      tastes.map((t) => (
+        <div class="taste-col">
+          <h3 class="eyebrow">{t.label}</h3>
+          <ul>
+            {t.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      ))
+    }
   </section>
 </Base>
 
 <style>
   .hero {
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 1.75rem;
-    padding-block: clamp(2.5rem, 8vw, 6rem) clamp(3rem, 8vw, 5rem);
+    padding-block: clamp(3rem, 9vw, 6rem) clamp(3rem, 7vw, 4.5rem);
+    text-align: center;
   }
 
   .intro {
+    max-width: 28rem;
     font-size: var(--step-1);
-    line-height: 1.4;
-    max-width: 34ch;
   }
 
-  .hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-weight: 700;
+  .work {
+    padding-top: clamp(4.5rem, 10vw, 7.5rem);
   }
 
   .section-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: end;
+    align-items: baseline;
     justify-content: space-between;
     gap: 1rem 2rem;
-    margin-bottom: 2rem;
-  }
-
-  h2 {
-    font-size: var(--step-3);
+    margin-bottom: 1.5rem;
   }
 
   .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.25rem 1.25rem;
   }
 
   .filter {
-    --chip: var(--ink);
     font: inherit;
     font-size: var(--step--1);
-    font-weight: 700;
-    color: var(--ink);
-    background: transparent;
-    border: 2px solid var(--paper-deep);
-    border-radius: 999px;
-    padding: 0.35rem 0.85rem;
+    color: var(--ink-soft);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    padding: 0.6rem 0 0.3rem;
+    min-height: 44px;
     cursor: pointer;
-    transition:
-      background 0.15s ease,
-      border-color 0.15s ease;
-  }
-  .f-built {
-    --chip: var(--built);
-  }
-  .f-created {
-    --chip: var(--created);
-  }
-  .f-written {
-    --chip: var(--written);
   }
 
   .filter:hover {
-    border-color: var(--chip);
+    color: var(--ink);
   }
 
   .filter[aria-pressed='true'] {
-    background: var(--chip);
-    border-color: var(--chip);
     color: var(--ink);
-  }
-  .f-all[aria-pressed='true'],
-  .f-created[aria-pressed='true'],
-  .f-written[aria-pressed='true'] {
-    color: #fff;
+    font-weight: 600;
+    border-bottom-color: var(--red);
   }
 
   .count {
-    opacity: 0.6;
-    font-weight: 400;
-    margin-left: 0.15rem;
+    font-weight: 300;
   }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-    gap: 3rem 2rem;
+  .list {
     margin: 0;
     padding: 0;
+    border-bottom: 1px solid var(--rule);
   }
 
-  .grid :global(.featured) {
-    grid-column: span 2;
-  }
-
-  @media (max-width: 46rem) {
-    .grid :global(.featured) {
-      grid-column: auto;
-    }
-  }
-
-  .grid :global(.card.is-hidden) {
+  .list :global(.card.is-hidden) {
     display: none;
   }
 
-  .grid :global(.card.is-entering) {
-    animation: settle 0.35s cubic-bezier(0.34, 1.4, 0.55, 1);
+  .list :global(.card.is-entering) {
+    animation: settle 0.5s ease;
   }
 
   @keyframes settle {
     from {
       opacity: 0;
-      transform: translateY(10px) rotate(-1deg);
     }
   }
 
@@ -191,26 +151,24 @@ const count = (id: string) => (id === 'all' ? work.length : work.filter((w) => w
     color: var(--ink-soft);
   }
 
-  .lately {
-    margin-top: clamp(4rem, 10vw, 7rem);
-  }
-
-  .interests {
+  .taste {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 1.75rem 2.5rem;
-    margin: 2rem 0 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 2.5rem;
+    padding-block: clamp(4.5rem, 10vw, 7.5rem);
   }
 
-  dt {
-    font-weight: 700;
-    font-size: var(--step-1);
+  .taste-col {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
   }
 
-  dd {
-    margin: 0.2rem 0 0;
-    color: var(--ink-soft);
-    max-width: 36ch;
+  .taste ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 1.8;
   }
 </style>
 

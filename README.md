@@ -16,11 +16,11 @@ Needs Node 22.12 or newer.
 
 | To change…                          | Edit                                  |
 | ----------------------------------- | ------------------------------------- |
-| Intro, hero tiles, interests, links | `src/data/site.ts`                    |
+| Name, intro, taste lists, links     | `src/data/site.ts`                    |
 | Things you've built/made/written    | `src/content/work/*.md` (one per piece) |
 | Photos                              | `public/images/work/`                 |
 | Colors, fonts, type scale           | `src/styles/global.css`               |
-| Hero tile animation                 | `src/components/TileWord.astro`       |
+| Pines-and-lake scene                | `src/components/LakeScene.astro`      |
 
 ## Add a piece of work
 
@@ -36,7 +36,7 @@ cover: /images/work/my-thing.jpg   # optional, put the file in public/images/wor
 coverAlt: What the photo shows
 link: https://example.com          # optional
 linkLabel: Try it
-featured: false      # true makes the card wide and puts it first
+featured: false      # true puts it first in the list
 draft: false         # true = only shows in `npm run dev`
 ---
 

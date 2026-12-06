@@ -1,36 +1,45 @@
-@import '@fontsource/dela-gothic-one/400.css';
-@import '@fontsource/atkinson-hyperlegible-next/400.css';
-@import '@fontsource/atkinson-hyperlegible-next/400-italic.css';
-@import '@fontsource/atkinson-hyperlegible-next/700.css';
+@import '@fontsource/shrikhand/400.css';
+@import '@fontsource/libre-franklin/300.css';
+@import '@fontsource/libre-franklin/300-italic.css';
+@import '@fontsource/libre-franklin/400.css';
+@import '@fontsource/libre-franklin/600.css';
 
 :root {
-  /* Palette */
-  --paper: #f3f4f1;
-  --paper-deep: #e4e7e1;
-  --ink: #1c2230;
-  --ink-soft: #545b6b;
-  --cobalt: #2e46e0;
-  --cobalt-deep: #1f31a8;
+  /* Palette: Sky Blue Waters, quiet edition */
+  --paper: #f5f3ec;
+  --paper-deep: #e8e4d8;
+  --rule: #c9cdd3;
+  --ink: #1c3557;
+  --ink-soft: #4a5a70;
+  --red: #b8323a;
+  --red-deep: #8f2229;
+  --gold: #b08a2e;
+  --sky: #dcebf3;
+  --lake: #2f7fc1;
+  --pine: #1d4d3a;
+  --pine-deep: #163d2e;
 
-  /* One color per kind of work. Used for tags, card spines and filters. */
-  --built: #f2b632;
-  --created: #e2557a;
-  --written: #2f8f6b;
+  /* One color per kind of work. Used for the small marks beside each piece. */
+  --built: var(--red);
+  --created: var(--gold);
+  --written: #2f5a45;
 
   /* Type */
-  --font-display: 'Dela Gothic One', system-ui, sans-serif;
-  --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-display: 'Shrikhand', Georgia, serif; /* the name and sign-off only */
+  --font-body: 'Libre Franklin', system-ui, sans-serif;
 
-  /* Scale (≈ perfect fourth) */
+  /* Scale */
+  --step--2: 0.75rem;
   --step--1: 0.875rem;
   --step-0: 1.0625rem;
-  --step-1: 1.4rem;
-  --step-2: 1.875rem;
-  --step-3: clamp(2.2rem, 5vw, 3.2rem);
+  --step-1: 1.1875rem;
+  --step-2: clamp(1.6rem, 3vw, 2rem);
+  --step-3: clamp(2.2rem, 5vw, 3rem);
+  --step-4: clamp(3.25rem, 9vw, 6rem); /* the name in the badge only */
 
-  --measure: 64ch;
-  --gutter: clamp(1rem, 4vw, 3rem);
-  --page: 72rem;
+  --measure: 62ch;
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --page: 65rem;
 
   color-scheme: light;
 }
@@ -50,8 +59,9 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
+  font-weight: 300;
   font-size: var(--step-0);
-  line-height: 1.55;
+  line-height: 1.7;
   text-rendering: optimizeLegibility;
 }
 
@@ -63,11 +73,15 @@ img {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.15;
   margin: 0;
-  letter-spacing: -0.01em;
+}
+
+strong,
+b {
+  font-weight: 600;
 }
 
 p {
@@ -75,26 +89,34 @@ p {
 }
 
 a {
-  color: var(--cobalt);
-  text-decoration-thickness: 0.08em;
-  text-underline-offset: 0.18em;
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
-  color: var(--cobalt-deep);
-  text-decoration-thickness: 0.14em;
+  color: var(--red);
 }
 
 :focus-visible {
-  outline: 3px solid var(--cobalt);
+  outline: 2px solid var(--red);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 
 .page {
   max-width: var(--page);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* Small spaced-out caps used for labels throughout */
+.eyebrow {
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--red);
 }
 
 .visually-hidden {
@@ -111,6 +133,7 @@ a:hover {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

@@ -2,21 +2,25 @@
 
 export const site = {
   name: 'Alec',
-  // The letters in the hero tiles. Spaces split it into words.
+  // The name inside the oval badge at the top of the home page.
   tagline: 'i am alec',
+  // The small line under the name in the badge.
+  badgeLine: 'From the land of sky blue screens',
+  // Top-left of every page.
+  place: 'Armatage · Mpls',
+  // Bottom of every page.
+  signoff: 'refreshingly alec',
   title: 'I am Alec',
   description: 'Alec’s corner of the internet: things I’ve built, made and written.',
-  intro:
-    'I’m Alec. I make apps, draw most days, and have strong opinions about word games. This is where I keep the things I’ve made.',
+  intro: 'I make apps, draw most days, and have strong opinions about word games.',
 };
 
-// Shown in the "Lately" section. Keep each one short and specific.
-// These notes are starter placeholders — rewrite them in your own voice.
-export const interests: { name: string; note: string }[] = [
-  { name: 'Drawing', note: 'Trying to draw every day, and building an app to help.' },
-  { name: 'Word games', note: 'Daily puzzles, anagrams, anything with letter tiles.' },
-  { name: 'Chess', note: 'Playing, losing, studying, repeating.' },
-  { name: 'Book club', note: 'Currently reading whatever the group picked.' },
+// The "Taste" section: four short columns. Keep each list to three or four lines.
+export const tastes: { label: string; items: string[] }[] = [
+  { label: 'Listening', items: ['Hiroshi Yoshimura', 'Yo La Tengo', 'Animal Collective', 'Donovan'] },
+  { label: 'Watching', items: ['SpongeBob SquarePants', 'The Office', 'Hot Rod'] },
+  { label: 'Looking', items: ['Monet · Dahl', 'Hiroshi Nagai', 'Delaunay · Goya'] },
+  { label: 'Playing', items: ['Word puzzles', 'Chess', 'Book club'] },
 ];
 
 // Add, remove or reorder. `href` can be a URL or "mailto:you@example.com".
