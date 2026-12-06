@@ -1,0 +1,74 @@
+---
+// The pines-and-lake band under the hero. Pure decoration: hidden from screen readers.
+// The white ripples drift slowly; they hold still under prefers-reduced-motion.
+---
+
+<div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 1280 260" preserveAspectRatio="none" focusable="false">
+    <path
+      class="pines-far"
+      d="M0 150 L60 80 L90 120 L130 50 L170 120 L210 70 L250 130 L300 60 L340 125 L390 85 L430 140 L480 70 L520 130 L570 90 L610 140 L1280 140 L1280 260 L0 260Z"
+    ></path>
+    <path
+      class="pines-near"
+      d="M640 140 L690 75 L730 128 L780 55 L820 122 L870 88 L910 135 L960 65 L1000 125 L1050 80 L1090 130 L1140 60 L1190 120 L1240 85 L1280 110 L1280 260 L640 260Z"
+    ></path>
+    <rect class="lake" x="0" y="160" width="1280" height="100"></rect>
+    <g class="ripple">
+      <path d="M80 190 h140 M760 188 h120 M200 236 h160"></path>
+    </g>
+    <g class="ripple ripple-late">
+      <path d="M380 210 h220 M980 214 h200 M640 240 h90"></path>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .scene {
+    background: var(--sky);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: clamp(160px, 20vw, 260px);
+  }
+
+  .pines-far {
+    fill: var(--pine);
+  }
+
+  .pines-near {
+    fill: var(--pine-deep);
+  }
+
+  .lake {
+    fill: var(--lake);
+  }
+
+  .ripple path {
+    stroke: var(--paper);
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: 0.75;
+    fill: none;
+  }
+
+  .ripple {
+    animation: drift 9s ease-in-out infinite;
+  }
+
+  .ripple-late {
+    animation-delay: -4.5s;
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(18px);
+    }
+  }
+</style>

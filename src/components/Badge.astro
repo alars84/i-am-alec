@@ -1,0 +1,44 @@
+---
+// The oval "label" with the name in it. Used on the home page and the 404.
+interface Props {
+  text: string;
+  line?: string;
+  as?: 'h1' | 'p';
+}
+
+const { text, line, as: Tag = 'h1' } = Astro.props;
+---
+
+<div class="badge">
+  <Tag class="name">{text}</Tag>
+  {line && <p class="line">{line}</p>}
+</div>
+
+<style>
+  .badge {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 1.4rem clamp(1.75rem, 6vw, 3.5rem) 1.6rem;
+    text-align: center;
+  }
+
+  .name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3.25rem, 9vw, 6rem);
+    line-height: 1;
+    color: var(--red);
+  }
+
+  .line {
+    font-size: var(--step--2);
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+  }
+</style>

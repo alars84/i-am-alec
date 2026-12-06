@@ -48,18 +48,25 @@ const dateLabel = date.toLocaleDateString('en-US', { month: 'long', year: 'numer
 
   .back {
     font-size: var(--step--1);
-    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .back::before {
+    content: '← ';
   }
 
   header {
     display: grid;
-    gap: 1rem;
+    gap: 1.1rem;
     justify-items: start;
-    margin-block: 2.5rem 2.5rem;
+    margin-block: 3rem;
     max-width: var(--measure);
   }
 
   .meta {
+    font-size: var(--step--1);
     color: var(--ink-soft);
   }
 
@@ -67,54 +74,53 @@ const dateLabel = date.toLocaleDateString('en-US', { month: 'long', year: 'numer
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--ink);
   }
 
   .kind::before {
     content: '';
-    width: 0.7em;
-    height: 0.7em;
-    border-radius: 2px;
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
     background: var(--kind);
   }
 
   h1 {
-    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    font-size: clamp(2.6rem, 7vw, 4.25rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
   }
 
   .summary {
     font-size: var(--step-1);
-    line-height: 1.4;
   }
 
   .visit {
-    display: inline-block;
-    background: var(--cobalt);
-    color: #fff;
-    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.5rem 1.4rem;
+    font-weight: 600;
     text-decoration: none;
-    padding: 0.65rem 1.2rem;
-    border-radius: 8px;
-    box-shadow: 0 4px 0 var(--cobalt-deep);
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    transition: background 0.2s ease, color 0.2s ease;
   }
 
   .visit:hover {
-    color: #fff;
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 var(--cobalt-deep);
+    background: var(--ink);
+    color: var(--paper);
   }
 
   .cover {
     width: 100%;
-    border-radius: 12px;
-    border-bottom: 8px solid var(--kind);
     margin-bottom: 3rem;
   }
 
   .prose {
     max-width: var(--measure);
+    padding-bottom: 4rem;
   }
 
   .prose :global(> * + *) {
@@ -128,17 +134,14 @@ const dateLabel = date.toLocaleDateString('en-US', { month: 'long', year: 'numer
 
   .prose :global(h3) {
     font-size: var(--step-1);
+    font-weight: 600;
     margin-top: 1.6em;
-  }
-
-  .prose :global(img) {
-    border-radius: 10px;
   }
 
   .prose :global(blockquote) {
     margin-inline: 0;
     padding-left: 1.2rem;
-    border-left: 4px solid var(--kind);
+    border-left: 1.5px solid var(--kind);
     font-style: italic;
   }
 
