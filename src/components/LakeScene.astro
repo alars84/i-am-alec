@@ -1,13 +1,31 @@
 ---
 // The pines-and-lake band under the hero. The picture is decoration, hidden from screen readers.
-// The white ripples drift slowly. WCAG 2.2.2 asks for a way to stop motion that runs past
-// 5 seconds, so a checkbox pauses them. It is plain CSS (:has), so it works without JS.
-// Under prefers-reduced-motion the ripples never move and the checkbox is hidden.
+// The clouds and the white ripples drift slowly. WCAG 2.2.2 asks for a way to stop motion that
+// runs past 5 seconds, so a checkbox pauses them. It is plain CSS (:has), so it works without JS.
+// Under prefers-reduced-motion nothing moves and the checkbox is hidden.
+//
+// With a mouse, the clouds and ripples also lean a few pixels toward the pointer, clouds more
+// than ripples, for a hint of depth. It only listens to pointer movement and never cancels an
+// event, so scrolling is untouched. Touch screens, reduced motion and the pause checkbox turn
+// it off.
 ---
 
 <div class="lake-band">
   <div class="scene">
     <svg viewBox="0 0 1280 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <!-- Drawn first so the pines sit in front of them. -->
+      <g class="lean lean-far">
+        <g class="cloud">
+          <ellipse cx="240" cy="34" rx="70" ry="11"></ellipse>
+          <ellipse cx="220" cy="26" rx="34" ry="12"></ellipse>
+          <ellipse cx="262" cy="24" rx="26" ry="10"></ellipse>
+        </g>
+        <g class="cloud cloud-late">
+          <ellipse cx="900" cy="26" rx="88" ry="10"></ellipse>
+          <ellipse cx="880" cy="18" rx="40" ry="11"></ellipse>
+          <ellipse cx="928" cy="17" rx="30" ry="9"></ellipse>
+        </g>
+      </g>
       <path
         class="pines-far"
         d="M0 150 L60 80 L90 120 L130 50 L170 120 L210 70 L250 130 L300 60 L340 125 L390 85 L430 140 L480 70 L520 130 L570 90 L610 140 L1280 140 L1280 260 L0 260Z"
@@ -17,21 +35,48 @@
         d="M640 140 L690 75 L730 128 L780 55 L820 122 L870 88 L910 135 L960 65 L1000 125 L1050 80 L1090 130 L1140 60 L1190 120 L1240 85 L1280 110 L1280 260 L640 260Z"
       ></path>
       <rect class="lake" x="0" y="160" width="1280" height="100"></rect>
-      <g class="ripple">
-        <path d="M80 190 h140 M760 188 h120 M200 236 h160"></path>
-      </g>
-      <g class="ripple ripple-late">
-        <path d="M380 210 h220 M980 214 h200 M640 240 h90"></path>
+      <g class="lean lean-near">
+        <g class="ripple">
+          <path d="M80 190 h140 M760 188 h120 M200 236 h160"></path>
+        </g>
+        <g class="ripple ripple-late">
+          <path d="M380 210 h220 M980 214 h200 M640 240 h90"></path>
+        </g>
       </g>
     </svg>
   </div>
   <div class="page motion">
     <label class="motion-toggle">
       <input type="checkbox" />
-      Pause the ripples
+      Pause the clouds and ripples
     </label>
   </div>
 </div>
+
+<script>
+  const band = document.querySelector<HTMLElement>('.lake-band');
+  const scene = band?.querySelector<HTMLElement>('.scene');
+  const pause = band?.querySelector<HTMLInputElement>('.motion-toggle input');
+  const mouse = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (scene && pause) {
+    const settle = () => scene.style.setProperty('--lean', '0');
+
+    scene.addEventListener(
+      'pointermove',
+      (event) => {
+        if (!mouse.matches || reduced.matches || pause.checked) return;
+        const box = scene.getBoundingClientRect();
+        const lean = ((event.clientX - box.left) / box.width) * 2 - 1;
+        scene.style.setProperty('--lean', lean.toFixed(3));
+      },
+      { passive: true },
+    );
+    scene.addEventListener('pointerleave', settle);
+    pause.addEventListener('change', settle);
+  }
+</script>
 
 <style>
   .scene {
@@ -64,15 +109,35 @@
     fill: none;
   }
 
-  .ripple {
+  .cloud {
+    fill: var(--paper);
+  }
+
+  .ripple,
+  .cloud {
     animation: drift 9s ease-in-out infinite;
   }
 
-  .ripple-late {
+  .ripple-late,
+  .cloud-late {
     animation-delay: -4.5s;
   }
 
-  .lake-band:has(.motion-toggle input:checked) .ripple {
+  /* --lean runs from -1 (pointer at the left edge) to 1 (right edge). The lean sits on a
+     wrapper group so it adds to the drift animation instead of replacing its transform. */
+  .lean {
+    transition: transform 1.2s ease-out;
+  }
+
+  .lean-far {
+    transform: translateX(calc(var(--lean, 0) * 16px));
+  }
+
+  .lean-near {
+    transform: translateX(calc(var(--lean, 0) * 6px));
+  }
+
+  .lake-band:has(.motion-toggle input:checked) :is(.ripple, .cloud) {
     animation-play-state: paused;
   }
 

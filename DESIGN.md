@@ -40,14 +40,14 @@ One accent per view. No gradients, no drop shadows, no tinted card backgrounds.
 ## Components
 
 - **`Badge.astro`**: the oval label. 1.5px ink outline, pill radius, name in Shrikhand red, optional spaced caps line under it. Use for the site name and big one-off moments (the 404). One per page.
-- **`LakeScene.astro`**: the pines-and-lake band. The picture is decorative (`aria-hidden`). Under it, right-aligned, a small "Pause the ripples" checkbox in nav-style caps (`--ink-soft`, `accent-color: var(--ink)`). Do not add more scenery elements (no sun, birds, boats, animals) without asking.
+- **`LakeScene.astro`**: the pines-and-lake band, with two flat `--paper` clouds behind the pines. The picture is decorative (`aria-hidden`). Under it, right-aligned, a small "Pause the clouds and ripples" checkbox in nav-style caps (`--ink-soft`, `accent-color: var(--ink)`). Do not add more scenery elements (no sun, birds, boats, animals) without asking.
 - **`WorkCard.astro`**: a ruled row, not a card. Title turns red on hover. Kind shown as a small colored dot plus label. The link sits on the title only (so screen readers hear just the title) and its `::after` stretches over the whole row to keep it clickable.
 - **Skip link** (in `Base.astro`): "Skip to content", hidden until focused, then shown top-left as an outline pill.
 - **Buttons/links that act like buttons**: outline pill (1.5px ink border, `999px` radius, at least 44px tall) that fills with ink on hover. No solid colored buttons.
 
 ## Motion
 
-Slow and optional. The lake ripples drift on a 9s ease-in-out loop, and the checkbox under the scene pauses them (WCAG 2.2.2: anything that moves for more than 5 seconds needs an on-page way to stop it). Hovers are 0.2s color changes. Nothing bounces, scales or flies in. Every animation must stop under `prefers-reduced-motion` (the global rule in `global.css` handles CSS animations; JS animations must check it themselves).
+Slow and optional. The clouds and lake ripples drift together on a 9s ease-in-out loop, and the checkbox under the scene pauses them (WCAG 2.2.2: anything that moves for more than 5 seconds needs an on-page way to stop it). With a mouse (not touch), they also lean a few pixels toward the pointer over 1.2s, clouds more than ripples; the checkbox and reduced motion turn that off too. Pointer effects must never cancel events or block scrolling. Hovers are 0.2s color changes. Nothing bounces, scales or flies in. Every animation must stop under `prefers-reduced-motion` (the global rule in `global.css` handles CSS animations; JS animations must check it themselves).
 
 ## Don't
 
