@@ -23,10 +23,10 @@ const dateLabel = date.toLocaleDateString('en-US', { month: 'long', year: 'numer
       <p class="meta"><span class="kind">{kindLabel}</span> in {dateLabel}</p>
       <h1>{title}</h1>
       <p class="summary">{summary}</p>
-      {link && <a class="visit" href={link}>{linkLabel ?? 'Visit'}</a>}
+      {link && <a class="visit" href={link}>{linkLabel ?? `Visit ${title}`}</a>}
     </header>
 
-    {cover && <img class="cover" src={cover} alt={coverAlt ?? ''} />}
+    {cover && <img class="cover" src={cover} alt={coverAlt} />}
 
     <div class="prose">
       <Content />

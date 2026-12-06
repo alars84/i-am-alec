@@ -33,7 +33,7 @@ kind: built          # built | created | written
 summary: One sentence about it.
 date: 2026-10-09
 cover: /images/work/my-thing.jpg   # optional, put the file in public/images/work/
-coverAlt: What the photo shows
+coverAlt: What the photo shows   # required with a cover ("" only if purely decorative)
 link: https://example.com          # optional
 linkLabel: Try it
 featured: false      # true puts it first in the list

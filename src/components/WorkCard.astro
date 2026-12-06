@@ -12,21 +12,22 @@ const year = date.getFullYear();
 ---
 
 <li class:list={['card', `kind-${kind}`]} data-kind={kind}>
-  <a href={`/work/${entry.id}/`} class="row">
+  <div class="row">
     <div class="title-wrap">
-      <h3 class="title">{title}</h3>
+      <h3 class="title"><a href={`/work/${entry.id}/`}>{title}</a></h3>
       <span class="meta">
         <span class="kind">{kindLabel}</span> · {year}
         {draft && <span class="draft"> · Draft, hidden on the live site</span>}
       </span>
     </div>
     <p class="summary">{summary}</p>
-  </a>
+  </div>
 </li>
 
 <style>
   .card {
     --kind: var(--built);
+    position: relative;
     list-style: none;
     border-top: 1px solid var(--rule);
   }
@@ -44,8 +45,6 @@ const year = date.getFullYear();
     align-items: baseline;
     gap: 0.5rem 2rem;
     padding-block: 1.75rem;
-    color: inherit;
-    text-decoration: none;
   }
 
   .title-wrap {
@@ -58,7 +57,30 @@ const year = date.getFullYear();
     transition: color 0.2s ease;
   }
 
-  .row:hover .title {
+  .title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* The link sits on the title so screen readers hear just the title,
+     but its ::after covers the whole row so the row stays clickable. */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .title a:focus-visible {
+    outline: none;
+  }
+
+  .title a:focus-visible::after {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .card:hover .title {
     color: var(--red);
   }
 
