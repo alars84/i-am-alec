@@ -40,6 +40,7 @@ const shownKinds = kinds.filter((k) => k.id === 'all' || count(k.id) > 0);
         )
       }
     </div>
+    <p class="visually-hidden" aria-live="polite" data-filter-status></p>
 
     {
       work.length > 0 ? (
@@ -99,6 +100,11 @@ const shownKinds = kinds.filter((k) => k.id === 'all' || count(k.id) > 0);
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
+  }
+
+  /* The filters need JS, so they only appear when it runs. */
+  :global(html:not(.js)) .filters {
+    display: none;
   }
 
   .filter {
@@ -175,20 +181,25 @@ const shownKinds = kinds.filter((k) => k.id === 'all' || count(k.id) > 0);
 <script>
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
   const cards = [...document.querySelectorAll<HTMLElement>('[data-grid] .card')];
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
 
   buttons.forEach((btn) =>
     btn.addEventListener('click', () => {
       const kind = btn.dataset.filter;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      let shown = 0;
       cards.forEach((card) => {
         const show = kind === 'all' || card.dataset.kind === kind;
         card.classList.remove('is-entering');
         card.classList.toggle('is-hidden', !show);
         if (show) {
+          shown++;
           void card.offsetWidth; // restart the animation
           card.classList.add('is-entering');
         }
       });
+      // Screen readers hear the pressed state but not what changed, so say how many pieces are left.
+      if (status) status.textContent = `Showing ${shown} ${shown === 1 ? 'piece' : 'pieces'}`;
     }),
   );
 </script>

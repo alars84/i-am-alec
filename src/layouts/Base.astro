@@ -32,6 +32,7 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
     <meta name="theme-color" content="#f5f3ec" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="masthead page">
       <a href="/" class="home-link" aria-label={`${site.place}, home`}>{site.place}</a>
       <nav aria-label="Main">
@@ -41,14 +42,14 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
       </nav>
     </header>
 
-    <main>
+    <main id="main">
       <slot />
     </main>
 
     <footer class="page footer">
       <p class="signoff">{site.signoff}</p>
       <ul class="footer-links">
-        {links.map((l) => <li><a href={l.href}>{l.label} ↗</a></li>)}
+        {links.map((l) => <li><a href={l.href}>{l.label} <span aria-hidden="true">↗</span></a></li>)}
         <li>© {new Date().getFullYear()} {site.name}</li>
       </ul>
     </footer>
@@ -56,6 +57,27 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
 </html>
 
 <style>
+  .skip-link {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1.4rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
   .masthead {
     display: flex;
     flex-wrap: wrap;
